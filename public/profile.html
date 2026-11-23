@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team · Reunivo</title>
+  <meta name="description"
+    content="Meet the team building Reunivo, smart lost & found tags. Connect on LinkedIn, call or WhatsApp." />
+  <meta property="og:title" content="The Reunivo team" />
+  <meta property="og:description" content="Building Reunivo: every lost thing tied back to its owner." />
+  <meta name="theme-color" content="#E9EEF5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Kalam:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+  <!-- Profile data lives in team.json. This one page shows any team member: /chandan, /vineet, ... -->
+
+  <style>
+    :root {
+      --paper: #E9EEF5;
+      --sheet: #FFFFFF;
+      --ink: #1F2547;
+      --ink-soft: #565C7E;
+      --line: #C9D2E3;
+      --marigold: #F2A007;
+      --leaf: #1E8A5A;
+      --night: #171C44;
+      --hand: 'Kalam', cursive;
+      --sans: 'Bricolage Grotesque', system-ui, sans-serif;
+      --wrap: 1100px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      font-variation-settings: 'opsz' 14;
+      overflow-x: clip;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--marigold);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .wrap {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-weight: 750;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variation-settings: 'opsz' 96, 'wdth' 82;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-variation-settings: 'opsz' 32, 'wdth' 90;
+      letter-spacing: -0.01em;
+    }
+
+    .hand {
+      font-family: var(--hand);
+    }
+
+    .eyebrow {
+      font-family: var(--hand);
+      color: var(--ink-soft);
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55em;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 650;
+      background: var(--ink);
+      color: #fff;
+      padding: .85em 1.3em;
+      border-radius: 999px;
+      transition: background .2s, transform .2s;
+      font: inherit;
+      font-weight: 650;
+    }
+
+    .btn:hover {
+      background: #2E3668;
+      transform: translateY(-1px);
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+
+    .btn--gold {
+      background: var(--marigold);
+      color: var(--ink);
+    }
+
+    .btn--gold:hover {
+      background: #FFB420;
+    }
+
+    .btn--wa {
+      background: #1E8A5A;
+    }
+
+    .btn--wa:hover {
+      background: #17744B;
+    }
+
+    .btn--line {
+      background: transparent;
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1.5px var(--line);
+    }
+
+    .btn--line:hover {
+      background: var(--sheet);
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav .wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 64px;
+    }
+
+    .mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: -0.03em;
+      font-variation-settings: 'opsz' 48, 'wdth' 80;
+    }
+
+    .mark svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .nav .back {
+      margin-left: auto;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: .95rem;
+    }
+
+    .nav .back:hover {
+      color: var(--ink);
+    }
+
+    /* Hero card */
+    .hero {
+      padding: 48px 0 28px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--night);
+      color: #fff;
+      border-radius: 28px;
+      padding: 34px;
+      overflow: hidden;
+      display: grid;
+      gap: 30px;
+      grid-template-columns: 1fr;
+      box-shadow: 0 30px 60px -30px rgba(23, 28, 68, .7);
+    }
+
+    .card::before {
+      /* a marigold thread across the card */
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: -40px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 2px dashed rgba(242, 160, 7, .35);
+      pointer-events: none;
+    }
+
+    .photo-wrap {
+      position: relative;
+      width: 168px;
+      justify-self: start;
+    }
+
+    .photo {
+      width: 168px;
+      height: 168px;
+      border-radius: 26px;
+      object-fit: cover;
+      object-position: center top;
+      background: linear-gradient(140deg, var(--marigold), #FFC24B);
+      color: var(--night);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 3.6rem;
+      letter-spacing: -0.04em;
+      font-variation-settings: 'opsz' 96, 'wdth' 80;
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, .08);
+    }
+
+    .tag-pin {
+      position: absolute;
+      right: -14px;
+      bottom: -12px;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-family: var(--hand);
+      font-weight: 700;
+      font-size: .95rem;
+      rotate: -6deg;
+      box-shadow: 0 10px 20px -10px rgba(0, 0, 0, .6);
+    }
+
+    .card .role {
+      margin-top: 8px;
+      color: #FFC24B;
+      font-weight: 650;
+      font-size: 1.1rem;
+    }
+
+    .card .loc {
+      margin-top: 6px;
+      color: #C3C8E4;
+      font-size: .95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card .tagline {
+      margin-top: 18px;
+      font-family: var(--hand);
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+      line-height: 1.35;
+      color: #E9EEF5;
+      max-width: 30em;
+    }
+
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .actions .btn--line {
+      color: #fff;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .3);
+    }
+
+    .actions .btn--line:hover {
+      background: rgba(255, 255, 255, .08);
+      box-shadow: inset 0 0 0 1.5px #fff;
+    }
+
+    @media (min-width: 820px) {
+      .hero {
+        padding: 64px 0 36px;
+      }
+
+      .card {
+        grid-template-columns: auto 1fr;
+        padding: 48px;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .photo-wrap,
+      .photo {
+        width: 210px;
+      }
+
+      .photo {
+        height: 210px;
+        font-size: 4.4rem;
+      }
+    }
+
+    /* ---------- Entrance animations ---------- */
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        scale: .6;
+        rotate: -8deg;
+      }
+
+      to {
+        opacity: 1;
+        scale: 1;
+        rotate: 0deg;
+      }
+    }
+
+    @keyframes pinSwing {
+      0% {
+        rotate: -40deg;
+        opacity: 0;
+      }
+
+      45% {
+        rotate: 10deg;
+        opacity: 1;
+      }
+
+      70% {
+        rotate: -10deg;
+      }
+
+      100% {
+        rotate: -6deg;
+      }
+    }
+
+    @keyframes spinSlow {
+      to {
+        rotate: 360deg;
+      }
+    }
+
+    .card {
+      animation: rise .8s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .card::before {
+      animation: spinSlow 60s linear infinite;
+    }
+
+    .photo {
+      animation: popIn .9s cubic-bezier(.2, 1.4, .4, 1) .25s both;
+    }
+
+    .tag-pin {
+      animation: pinSwing 1.2s ease-out .9s both;
+      transform-origin: 90% 0;
+    }
+
+    .card .eyebrow,
+    .card h1,
+    .card .role,
+    .card .loc,
+    .card .tagline,
+    .card .actions {
+      animation: rise .7s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .card .eyebrow {
+      animation-delay: .3s;
+    }
+
+    .card h1 {
+      animation-delay: .38s;
+    }
+
+    .card .role {
+      animation-delay: .46s;
+    }
+
+    .card .loc {
+      animation-delay: .52s;
+    }
+
+    .card .tagline {
+      animation-delay: .6s;
+    }
+
+    .card .actions {
+      animation-delay: .7s;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .contact-list .row {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .5s ease, transform .5s ease, border-color .2s, background .2s;
+    }
+
+    .contact.in .row {
+      opacity: 1;
+      transform: none;
+    }
+
+    .contact.in .row:nth-child(2) {
+      transition-delay: .08s;
+    }
+
+    .contact.in .row:nth-child(3) {
+      transition-delay: .16s;
+    }
+
+    .contact.in .row:nth-child(4) {
+      transition-delay: .24s;
+    }
+
+    .contact.in .row:hover {
+      transform: translateY(-1px);
+      transition-delay: 0s;
+    }
+
+    /* ---------- What I'm building: the founder's own tag ---------- */
+    .build {
+      margin-top: 16px;
+      display: grid;
+      gap: 30px;
+      grid-template-columns: 1fr;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (min-width: 820px) {
+      .build {
+        grid-template-columns: 300px 1fr;
+        gap: 48px;
+        align-items: center;
+        padding: 40px 44px;
+      }
+    }
+
+    .hang {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      padding-top: 4px;
+    }
+
+    .string {
+      width: 2px;
+      height: 46px;
+      background: repeating-linear-gradient(var(--ink-soft) 0 5px, transparent 5px 9px);
+    }
+
+    @keyframes sway {
+
+      0%,
+      100% {
+        rotate: -5deg;
+      }
+
+      50% {
+        rotate: 5deg;
+      }
+    }
+
+    .ftag {
+      all: unset;
+      cursor: pointer;
+      position: relative;
+      display: grid;
+      gap: 12px;
+      width: 220px;
+      margin-top: -8px;
+      padding: 26px 20px 20px;
+      background: var(--marigold);
+      color: var(--ink);
+      border-radius: 26px 26px 30px 30px;
+      box-shadow: 0 26px 40px -22px rgba(23, 28, 68, .6), inset 0 -6px 0 rgba(0, 0, 0, .08);
+      transform-origin: 50% -30px;
+      animation: sway 5s ease-in-out infinite;
+      transition: scale .25s;
+    }
+
+    .ftag:hover {
+      scale: 1.03;
+    }
+
+    .ftag:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .ftag-hole {
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      translate: -50% 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--sheet);
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, .25);
+    }
+
+    .ftag-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .ftag-top b {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+      font-variation-settings: 'opsz' 48, 'wdth' 80;
+    }
+
+    .ftag-top small {
+      font-family: var(--hand);
+      font-size: .85rem;
+      opacity: .75;
+    }
+
+    .ftag-qr {
+      position: relative;
+      display: block;
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px;
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+
+    .qr,
+    .qr svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .qr svg {
+      display: block;
+    }
+
+    .qr svg rect[fill="#000000"],
+    .qr svg path {
+      fill: var(--ink);
+    }
+
+    .scan {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      height: 3px;
+      top: 10%;
+      border-radius: 3px;
+      background: var(--marigold);
+      box-shadow: 0 0 14px 3px rgba(242, 160, 7, .7);
+      animation: scanY 2.6s ease-in-out infinite;
+    }
+
+    @keyframes scanY {
+
+      0%,
+      100% {
+        top: 8%;
+      }
+
+      50% {
+        top: 90%;
+      }
+    }
+
+    .ftag-say {
+      font-family: var(--hand);
+      font-size: 1.25rem;
+      line-height: 1.1;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .ftag-say em {
+      font-style: normal;
+      color: #fff;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, .15);
+    }
+
+    .ftag.scanning .ftag-qr::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(242, 160, 7, .25);
+      animation: flash .5s ease-out 2;
+    }
+
+    @keyframes flash {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+      }
+    }
+
+    .hang-hint {
+      margin-top: 16px;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .found {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: 40px;
+      translate: -50% 0;
+      width: min(280px, 100%);
+      background: var(--ink);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 24px 40px -20px rgba(23, 28, 68, .8);
+      text-align: center;
+      animation: foundIn .5s cubic-bezier(.2, 1.4, .4, 1) both;
+    }
+
+    .found[hidden] {
+      display: none;
+    }
+
+    @keyframes foundIn {
+      from {
+        opacity: 0;
+        scale: .7;
+        translate: -50% 20px;
+      }
+
+      to {
+        opacity: 1;
+        scale: 1;
+        translate: -50% 0;
+      }
+    }
+
+    .found-ping {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin: -34px auto 8px;
+      border-radius: 50%;
+      background: var(--leaf);
+      font-weight: 800;
+      box-shadow: 0 0 0 5px var(--ink);
+    }
+
+    .found p {
+      font-size: .95rem;
+      color: #C3C8E4;
+    }
+
+    .found b {
+      color: #fff;
+    }
+
+    .found-go {
+      display: inline-block;
+      margin-top: 10px;
+      font-weight: 700;
+      color: var(--marigold);
+      text-decoration: none;
+    }
+
+    .build-copy h2 {
+      margin: 2px 0 12px;
+    }
+
+    .build-lede {
+      color: var(--ink-soft);
+      max-width: 36em;
+    }
+
+    .loop {
+      list-style: none;
+      margin: 22px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      counter-reset: s;
+    }
+
+    .loop li {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      transition: background .4s, border-color .4s, transform .4s, box-shadow .4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loop li::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 0;
+      background: var(--marigold);
+    }
+
+    .loop li.on {
+      background: var(--sheet);
+      border-color: var(--marigold);
+      transform: translateX(6px);
+      box-shadow: 0 10px 20px -16px rgba(23, 28, 68, .6);
+    }
+
+    .loop li.on::after {
+      animation: fill 2.2s linear forwards;
+    }
+
+    @keyframes fill {
+      to {
+        width: 100%;
+      }
+    }
+
+    .loop-ic {
+      font-size: 1.4rem;
+      width: 40px;
+      height: 40px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--sheet);
+    }
+
+    .loop li.on .loop-ic {
+      background: #FFF3D6;
+    }
+
+    .loop b {
+      display: block;
+      font-weight: 700;
+    }
+
+    .loop small {
+      display: block;
+      color: var(--ink-soft);
+      font-size: .9rem;
+      line-height: 1.35;
+    }
+
+    .build-cta {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .build {
+        gap: 22px;
+      }
+
+      .build-cta .btn {
+        flex: 1 1 calc(50% - 10px);
+        padding: .8em .6em;
+        white-space: nowrap;
+        font-size: .95rem;
+      }
+
+      .loop li.on {
+        transform: none;
+      }
+    }
+
+    /* Experience */
+    .exp {
+      margin-top: 16px;
+    }
+
+    .exp h2 {
+      margin-bottom: 20px;
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 18px;
+    }
+
+    .job+.job {
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .job-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: var(--night);
+      color: #FFC24B;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .job h3 {
+      font-size: 1.25rem;
+    }
+
+    .job .co {
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .job .meta {
+      margin-top: 4px;
+      color: var(--ink-soft);
+      font-size: .92rem;
+    }
+
+    .job .summary {
+      margin-top: 10px;
+      color: var(--ink-soft);
+    }
+
+    .job ul {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .job li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--ink-soft);
+    }
+
+    .job li::before {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: .62em;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--marigold);
+      rotate: 45deg;
+    }
+
+    .job .closing {
+      margin-top: 14px;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    @media (max-width: 480px) {
+      .job {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .job-logo {
+        width: 48px;
+        height: 48px;
+      }
+    }
+
+    /* Sections */
+    .panel {
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+    }
+
+    .panel h2 {
+      margin-bottom: 16px;
+    }
+
+
+
+    /* Contact */
+    .contact {
+      padding: 8px 0 56px;
+    }
+
+    .contact .panel {
+      display: grid;
+      gap: 22px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .contact-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      transition: border-color .2s, transform .2s, background .2s;
+      min-width: 0;
+    }
+
+    .row:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+      background: var(--paper);
+    }
+
+    .row .ic {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      color: #fff;
+    }
+
+    .row .ic svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .row small {
+      display: block;
+      color: var(--ink-soft);
+      font-size: .82rem;
+    }
+
+    .row strong {
+      display: block;
+      font-weight: 650;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .row>span:last-child {
+      min-width: 0;
+    }
+
+    .ic--in {
+      background: #0A66C2;
+    }
+
+    .ic--ph {
+      background: var(--ink);
+    }
+
+    .ic--wa {
+      background: #1E8A5A;
+    }
+
+    .ic--em {
+      background: var(--marigold);
+      color: var(--ink) !important;
+    }
+
+    .contact-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .contact-foot p {
+      color: var(--ink-soft);
+      font-size: .95rem;
+    }
+
+    .foot {
+      padding: 32px 0 40px;
+      border-top: 1px solid var(--line);
+    }
+
+    .foot .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink-soft);
+      font-size: .92rem;
+    }
+
+    .foot a {
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      translate: -50% 20px;
+      opacity: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: all .3s;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .toast.on {
+      opacity: 1;
+      translate: -50% 0;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        font-size: 16px;
+      }
+
+      .card {
+        padding: 26px 22px;
+        border-radius: 24px;
+      }
+
+      .panel {
+        padding: 22px 20px;
+      }
+
+      .actions .btn {
+        flex: 1 1 calc(50% - 10px);
+        padding: .8em .7em;
+        font-size: .95rem;
+        white-space: nowrap;
+      }
+
+      .photo-wrap,
+      .photo {
+        width: 120px;
+      }
+
+      .photo {
+        height: 120px;
+        font-size: 2.6rem;
+        border-radius: 22px;
+      }
+
+      .card {
+        gap: 22px;
+      }
+
+      .nav .back span {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal,
+      .contact-list .row {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 32 32">
+      <rect x="2" y="6" width="28" height="20" rx="5" fill="#1F2547" />
+      <circle cx="9" cy="16" r="2.4" fill="#E9EEF5" />
+      <path d="M15 20.5c0-4 2.4-6 5.5-6h2.3m0 0-2.4-2.4m2.4 2.4-2.4 2.4" stroke="#F2A007" stroke-width="2.4" fill="none"
+        stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-in" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-3.95v-11Z" />
+    </symbol>
+    <symbol id="i-ph" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1A17 17 0 0 1 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.46.57 3.58.11.35.03.74-.25 1.02L6.6 10.8Z" />
+    </symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.95 3.84Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.17-.29.19-.53.07-.25-.13-1.05-.39-2-1.23a7.5 7.5 0 0 1-1.38-1.72c-.15-.25-.02-.38.1-.5.12-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31c-.22.25-.86.85-.86 2.06s.88 2.39 1 2.55c.13.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.6.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.46-.28Z" />
+    </symbol>
+    <symbol id="i-em" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v.5l8 5 8-5V6H4Zm16 2.85-7.47 4.67a1 1 0 0 1-1.06 0L4 8.85V18h16V8.85Z" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" />
+    </symbol>
+    <symbol id="i-card" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v12h16V6H4Zm4.5 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM5 15.5c0-1.4 2.33-2.1 3.5-2.1s3.5.7 3.5 2.1V16H5v-.5ZM14 9h5v1.5h-5V9Zm0 3h5v1.5h-5V12Z" />
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1Z" />
+    </symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="mark" href="/"><svg aria-hidden="true">
+          <use href="#mark" />
+        </svg>reunivo</a>
+      <a class="back" href="/">← <span>Back to </span>Reunivo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="card">
+          <div class="photo-wrap">
+            <div id="photo" class="photo" role="img"></div>
+            <span id="badge" class="tag-pin">Team ✦</span>
+          </div>
+          <div>
+            <p class="eyebrow" style="color:#C3C8E4">Hi, I'm</p>
+            <h1 id="name"></h1>
+            <p id="role" class="role"></p>
+            <p id="loc" class="loc"><svg width="16" height="16" aria-hidden="true">
+                <use href="#i-pin" />
+              </svg><span></span></p>
+            <p id="tagline" class="tagline"></p>
+            <div class="actions">
+              <a id="btn-wa" class="btn btn--wa" target="_blank" rel="noopener"><svg aria-hidden="true">
+                  <use href="#i-wa" />
+                </svg>WhatsApp</a>
+              <a id="btn-ph" class="btn btn--gold"><svg aria-hidden="true">
+                  <use href="#i-ph" />
+                </svg>Call</a>
+              <a id="btn-in" class="btn btn--line" target="_blank" rel="noopener"><svg aria-hidden="true">
+                  <use href="#i-in" />
+                </svg>LinkedIn</a>
+              <button id="btn-save" class="btn btn--line" type="button"><svg aria-hidden="true">
+                  <use href="#i-card" />
+                </svg>Save contact</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel build reveal" id="build">
+          <div class="hang">
+            <span class="string" aria-hidden="true"></span>
+            <button id="founder-tag" class="ftag" type="button" aria-label="Scan this Reunivo tag">
+              <span class="ftag-hole" aria-hidden="true"></span>
+              <span class="ftag-top"><b>reunivo</b><small id="ftag-id">RV-CHANDAN</small></span>
+              <span class="ftag-qr"><span id="qr" class="qr"></span><span class="scan" aria-hidden="true"></span></span>
+              <span class="ftag-say">Found me? <em>Scan me.</em></span>
+            </button>
+            <div id="found" class="found" role="status" aria-live="polite" hidden>
+              <span class="found-ping" aria-hidden="true">✓</span>
+              <p><b>You found this tag.</b><br />It leads home to what we're building.</p>
+              <a class="found-go" href="/">Open Reunivo →</a>
+            </div>
+            <p class="hang-hint hand">Point your camera here, or tap the tag</p>
+          </div>
+          <div class="build-copy">
+            <p class="eyebrow">What I'm building</p>
+            <h2>Reunivo: a way home for every lost thing.</h2>
+            <p class="build-lede">A small tag on your keys, bag or pet. Whoever finds it scans it with any phone camera
+              and messages you privately. Nobody's number is ever shared.</p>
+            <ol class="loop" id="loop">
+              <li><span class="loop-ic">🏷️</span><span><b>Tag it</b><small>Stick it on anything you'd hate to
+                    lose.</small></span></li>
+              <li><span class="loop-ic">📱</span><span><b>Someone scans</b><small>No app needed. Just the
+                    camera.</small></span></li>
+              <li><span class="loop-ic">💬</span><span><b>You hear from them</b><small>A private message, your number
+                    hidden.</small></span></li>
+              <li><span class="loop-ic">🏠</span><span><b>It comes home</b><small>Arrange the return your
+                    way.</small></span></li>
+            </ol>
+            <div class="build-cta">
+              <a class="btn" href="/">See Reunivo</a>
+              <a class="btn btn--gold" href="/#join">Join the waitlist</a>
+            </div>
+          </div>
+        </div>
+        <div id="exp" class="panel exp reveal">
+          <p class="eyebrow">Where I've worked</p>
+          <h2>Experience</h2>
+          <div id="jobs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="panel">
+          <div>
+            <p class="eyebrow">Let's talk</p>
+            <h2>Get in touch</h2>
+          </div>
+          <div class="contact-list">
+            <a id="row-wa" class="row" target="_blank" rel="noopener"><span class="ic ic--wa"><svg aria-hidden="true">
+                  <use href="#i-wa" />
+                </svg></span><span><small>WhatsApp</small><strong></strong></span></a>
+            <a id="row-ph" class="row"><span class="ic ic--ph"><svg aria-hidden="true">
+                  <use href="#i-ph" />
+                </svg></span><span><small>Phone</small><strong></strong></span></a>
+            <a id="row-in" class="row" target="_blank" rel="noopener"><span class="ic ic--in"><svg aria-hidden="true">
+                  <use href="#i-in" />
+                </svg></span><span><small>LinkedIn</small><strong></strong></span></a>
+            <a id="row-em" class="row"><span class="ic ic--em"><svg aria-hidden="true">
+                  <use href="#i-em" />
+                </svg></span><span><small>Email</small><strong></strong></span></a>
+          </div>
+          <div class="contact-foot">
+            <p class="hand" style="font-size:1.1rem">Usually replies within a day.</p>
+            <button id="btn-share" class="btn btn--line" type="button"><svg aria-hidden="true">
+                <use href="#i-share" />
+              </svg>Share this profile</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>© 2026 Reunivo. Made in India.</p>
+      <p><a href="/#join">Join the Reunivo waitlist →</a></p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (async function () {
+      const slug = (new URLSearchParams(location.search).get('p') || location.pathname.split('/').filter(Boolean).pop() || '')
+        .replace(/\.html$/, '').toLowerCase();
+      let team;
+      try {
+        const res = await fetch('/team.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error(res.status);
+        team = await res.json();
+      } catch (e) { return notFound('We couldn\'t load the team details. Please refresh the page.'); }
+      const raw = (team.members || {})[slug];
+      if (!raw) return notFound('There\'s no team member at this address.');
+      const P = Object.assign({}, team.defaults || {}, Object.fromEntries(Object.entries(raw).filter(([, v]) => v !== '')));
+      for (const k of ['linkedin', 'phone', 'whatsapp', 'email', 'whatsappMessage', 'photo']) if (!P[k]) P[k] = '';
+      // Links without a scheme (e.g. "www.linkedin.com/in/x") would be treated as paths on our own site.
+      P.linkedin = P.linkedin.trim();
+      if (P.linkedin && !/^https?:\/\//i.test(P.linkedin)) P.linkedin = 'https://' + P.linkedin.replace(/^\/+/, '');
+
+      function notFound(msg) {
+        document.title = 'Not found · Reunivo';
+        document.querySelector('main').innerHTML = '<section class="hero"><div class="wrap"><div class="panel" style="text-align:center"><p class="eyebrow">Hmm</p><h2 style="margin:4px 0 10px">This tag doesn\'t lead anywhere yet.</h2><p id="nf-msg" style="color:var(--ink-soft)"></p><div id="nf-team" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px"></div><p style="margin-top:20px"><a class="btn" href="/">Go to Reunivo</a></p></div></div></section>';
+        document.getElementById('nf-msg').textContent = msg;
+        Object.entries((team && team.members) || {}).forEach(([k, m]) => { const a = document.createElement('a'); a.className = 'btn btn--line'; a.href = '/' + k; a.textContent = m.name; document.getElementById('nf-team').appendChild(a); });
+      }
+
+      const $ = id => document.getElementById(id);
+      const digits = s => (s || '').replace(/[^\d+]/g, '');
+      const waNumber = digits(P.whatsapp).replace(/^\+/, '');
+      const telHref = 'tel:' + digits(P.phone);
+      const waHref = 'https://wa.me/' + waNumber + (P.whatsappMessage ? '?text=' + encodeURIComponent(P.whatsappMessage) : '');
+      const firstName = P.name.split(' ')[0];
+
+      document.title = P.name + ' · ' + P.role;
+      $('name').textContent = P.name;
+      $('role').textContent = P.role;
+      $('loc').querySelector('span').textContent = P.location;
+      $('tagline').textContent = P.tagline;
+      $('badge').textContent = (P.badge || 'Team') + ' ✦';
+      const desc = document.querySelector('meta[name=description]');
+      if (desc) desc.content = 'Meet ' + P.name + ', ' + P.role + '. Connect on LinkedIn, call or WhatsApp.';
+
+      // Photo or initials
+      const photo = $('photo');
+      photo.setAttribute('aria-label', 'Photo of ' + P.name);
+      if (P.photo) {
+        const img = new Image();
+        img.src = '/' + P.photo.replace(/^\//, ''); img.alt = P.name; img.className = 'photo';
+        img.onerror = () => { photo.textContent = initials(); };
+        photo.replaceWith(img);
+      } else {
+        photo.textContent = initials();
+      }
+      function initials() { return P.name.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase(); }
+
+      // Buttons
+      $('btn-wa').href = waHref;
+      $('btn-ph').href = telHref;
+      $('btn-in').href = P.linkedin;
+
+      // Contact rows (hidden if a value is empty)
+      setRow('row-wa', P.whatsapp, waHref);
+      setRow('row-ph', P.phone, telHref);
+      setRow('row-in', P.linkedin && P.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), P.linkedin);
+      setRow('row-em', P.email, 'mailto:' + P.email);
+      function setRow(id, text, href) {
+        const el = $(id);
+        if (!text) { el.remove(); return; }
+        el.href = href; el.querySelector('strong').textContent = text;
+      }
+      if (!P.whatsapp) $('btn-wa').remove();
+      if (!P.phone) $('btn-ph').remove();
+      if (!P.linkedin) $('btn-in').remove();
+
+      // Experience
+      const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+      (P.experience || []).forEach(j => {
+        const job = el('article', 'job');
+        const abbr = (j.company || '').split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+        let logo;
+        if (j.logo) {
+          logo = new Image(); logo.src = '/' + j.logo.replace(/^\//, ''); logo.alt = j.company + ' logo'; logo.className = 'job-logo';
+          logo.onerror = () => logo.replaceWith(el('div', 'job-logo', abbr));
+        } else {
+          logo = el('div', 'job-logo', abbr); logo.setAttribute('aria-hidden', 'true');
+        }
+        const body = el('div');
+        body.appendChild(el('h3', '', j.title));
+        body.appendChild(el('p', 'co', [j.company, j.type].filter(Boolean).join(' · ')));
+        if (j.dates || j.location) body.appendChild(el('p', 'meta', [j.dates, j.location].filter(Boolean).join(' · ')));
+        if (j.summary) body.appendChild(el('p', 'summary', j.summary));
+        if ((j.points || []).length) { const ul = el('ul'); j.points.forEach(t => ul.appendChild(el('li', '', t))); body.appendChild(ul); }
+        if (j.closing) body.appendChild(el('p', 'closing', j.closing));
+        job.append(logo, body);
+        $('jobs').appendChild(job);
+      });
+      if (!(P.experience || []).length) $('exp').remove();
+
+      // QR on the founder tag
+      try {
+        const qr = qrcode(0, 'M'); qr.addData(P.qrLink || location.origin); qr.make();
+        $('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      } catch (e) { $('qr').textContent = ''; }
+      $('ftag-id').textContent = 'RV-' + firstName.toUpperCase().slice(0, 7);
+      $('founder-tag').setAttribute('aria-label', 'Scan ' + firstName + "'s Reunivo tag");
+      $('found').querySelector('b').textContent = 'You found ' + firstName + "'s tag.";
+      $('found').querySelector('p').lastChild.textContent = 'It leads home to what we\'re building.';
+
+      // Tap the tag = a pretend scan
+      const tag = $('founder-tag'), found = $('found');
+      let foundTimer;
+      tag.addEventListener('click', () => {
+        tag.classList.remove('scanning'); void tag.offsetWidth; tag.classList.add('scanning');
+        clearTimeout(foundTimer);
+        found.hidden = true;
+        foundTimer = setTimeout(() => {
+          found.hidden = false;
+          foundTimer = setTimeout(() => { found.hidden = true; }, 5000);
+        }, 650);
+      });
+
+      // Scroll reveal
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = [...document.querySelectorAll('.reveal'), $('contact')];
+      if (reduce || !('IntersectionObserver' in window)) targets.forEach(t => t.classList.add('in'));
+      else {
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+        targets.forEach(t => io.observe(t));
+      }
+
+      // The 4-step loop lights up in turn while it's on screen
+      const steps = [...document.querySelectorAll('#loop li')];
+      let step = -1, loopTimer = null;
+      const next = () => { steps.forEach(li => li.classList.remove('on')); step = (step + 1) % steps.length; steps[step].classList.add('on'); };
+      if (!reduce && 'IntersectionObserver' in window) {
+        new IntersectionObserver(es => es.forEach(e => {
+          if (e.isIntersecting && !loopTimer) { next(); loopTimer = setInterval(next, 2200); }
+          else if (!e.isIntersecting && loopTimer) { clearInterval(loopTimer); loopTimer = null; }
+        }), { threshold: 0.3 }).observe($('loop'));
+      }
+
+      // Toast
+      let tt;
+      function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+
+      // Save contact (vCard)
+      $('btn-save').addEventListener('click', () => {
+        const parts = P.name.split(' ');
+        const esc = s => (s || '').replace(/([,;\\])/g, '\\$1');
+        const vcf = [
+          'BEGIN:VCARD', 'VERSION:3.0',
+          'N:' + esc(parts.slice(1).join(' ')) + ';' + esc(parts[0]) + ';;;',
+          'FN:' + esc(P.name),
+          'ORG:Reunivo',
+          'TITLE:' + esc(P.role.split(',')[0]),
+          P.phone ? 'TEL;TYPE=CELL:' + digits(P.phone) : '',
+          P.email ? 'EMAIL:' + P.email : '',
+          P.linkedin ? 'URL:' + P.linkedin : '',
+          'NOTE:' + esc(P.tagline),
+          'END:VCARD',
+        ].filter(Boolean).join('\r\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' }));
+        a.download = P.name.replace(/\s+/g, '-') + '.vcf';
+        document.body.appendChild(a); a.click(); a.remove();
+        toast('Contact card downloaded');
+      });
+
+      // Share
+      $('btn-share').addEventListener('click', async () => {
+        const url = location.href.split('#')[0];
+        if (navigator.share) { try { await navigator.share({ title: P.name + ' · ' + P.role, text: 'Meet ' + firstName + ', ' + P.role, url }); } catch { } return; }
+        try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch { prompt('Copy this link:', url); }
+      });
+    })();
+  </script>
+</body>
+
+</html>

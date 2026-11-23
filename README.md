@@ -9,9 +9,11 @@ It runs as a **Cloudflare Worker** that serves the static page and one small end
 ```
 reunivo/
 ├── public/
-│   └── index.html    the whole landing page (layout, styles, and scripts)
+│   ├── index.html    the whole landing page (layout, styles, and scripts)
+│   ├── profile.html  team profile page, shown at /chandan, /vineet, /apurba …
+│   └── team.json     everyone's profile details (edit this to change a profile)
 ├── src/
-│   ├── worker.js     Worker entry: /api/signups → counter, everything else → public/
+│   ├── worker.js     Worker entry: /api/signups → counter, /<name> → team profile, everything else → public/
 │   └── signups.js    reads the waitlist count from SilentForms (keeps the API token secret)
 ├── wrangler.jsonc    Cloudflare config (Worker name, public/ folder, routes)
 ├── .gitignore
@@ -66,6 +68,51 @@ Four tag types (mini sticker, keyring, luggage tag, pet tag) with hand-drawn ico
 - Responsive down to small phones, with no sideways scrolling.
 - Keyboard focus is visible, and screen readers get labels for the map and the demo.
 - Turning on "reduce motion" on your device switches off the animations.
+
+### 8. Team profiles (`/chandan`, `/vineet`, `/apurba`)
+Every team member gets their own page from **one design** (`public/profile.html`) and **one data file** (`public/team.json`). The landing page footer links to the founder ("Meet the founder →").
+
+| Address | Person |
+|---|---|
+| `/chandan` | Chandan Kumar, Founder & CEO |
+| `/vineet` | Vineet Arora, Co-founder & CTO |
+| `/apurba` | Apurba Ray, Co-founder & CTO |
+
+Each page has:
+- A dark profile card: photo (or initials), name, role, a small badge ("Founder", "Co-founder"), city, a one-line tagline, and buttons for **WhatsApp**, **Call**, **LinkedIn** and **Save contact** (downloads a contact card that phones can add to Contacts).
+- **What I'm building:** a marigold Reunivo tag with the person's name (e.g. `RV-VINEET`) swings on a string, a scan line sweeps across a **real QR code**, and tapping it shows "You found Vineet's tag" with a link to the site. Next to it, the 4-step Reunivo loop lights up one step at a time, with **See Reunivo** and **Join the waitlist** buttons.
+- A short **Experience** card, and a **Get in touch** list (WhatsApp, phone, LinkedIn, email) with a **Share this profile** button.
+- Everything fades and rises in as you scroll. "Reduce motion" turns the animations off.
+- An address that isn't a team member (e.g. `/nobody`) gets the normal "not found" page.
+
+**How it works:** when someone opens `/vineet`, there's no `vineet.html` file, so the Worker (`src/worker.js`) checks `team.json`. If `vineet` is a member, it serves `profile.html`, which reads that person's details from `team.json`.
+
+#### Edit a profile
+Open `public/team.json` and change the values. Keep the quotes and commas. Every member has the same fields:
+
+| Field | What to put |
+|---|---|
+| `name`, `role`, `location`, `tagline` | Plain text. |
+| `badge` | The small label on the photo, e.g. `"Founder"` or `"Co-founder"`. |
+| `photo` | Put the photo in `public/` (e.g. `vineet.jpg`) and write `"vineet.jpg"`. Leave `""` to show initials. |
+| `linkedin` | Full profile link, e.g. `"https://www.linkedin.com/in/your-name"`. |
+| `phone`, `whatsapp` | With the country code, e.g. `"+91 98765 43210"`. Spaces are fine. |
+| `email`, `whatsappMessage` | Email, and the message pre-typed when someone taps WhatsApp. |
+| `qrLink` | Where that person's tag QR leads. Leave `""` to use the shared one in `defaults` at the top of the file. |
+| `experience` | One `{ ... }` block per job, newest first: `title`, `company`, `type`, `dates`, `location`, `summary` (one line), and `logo` (a file in `public/`, or `""` for initials). Leave `[]` to hide the section. |
+
+Leave `phone`, `whatsapp`, `linkedin` or `email` as `""` to hide that contact.
+
+#### Add a new person
+1. In `team.json`, copy one whole member block (from `"vineet": {` to its closing `},`) and paste it below the last member. Put a comma between blocks.
+2. Change the key (e.g. `"vineet"` → `"riya"`) to the address you want: `reunivo.app/riya`. Lowercase letters, numbers and dashes only.
+3. Fill in their details. Push to GitHub and the page appears after the deploy.
+
+> **Check the file is valid** before pushing: paste it into https://jsonlint.com. A missing comma or quote breaks *every* team page. If that happens, the pages show "We couldn't load the team details" instead.
+
+All values now are **placeholders** (except Chandan's ISKCON role). Replace them before sharing the links. Phone numbers will be public on these pages, so you may prefer work numbers.
+
+**Testing on your laptop:** opening `profile.html` directly won't load the data. Run `npx wrangler dev` (see below) and open `http://localhost:8787/vineet`. Or, with any local web server running in `public/`, open `profile.html?p=vineet`.
 
 ---
 

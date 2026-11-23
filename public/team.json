@@ -1,0 +1,83 @@
+{
+  "_help": "Team profiles. Each key under \"members\" is the page address: \"chandan\" -> reunivo.app/chandan. Use lowercase letters, numbers and dashes only. Edit values, keep the quotes and commas. Leave a value as \"\" to hide it. Photos and company logos go in the public/ folder; write just the file name.",
+  "defaults": {
+    "qrLink": "https://reunivo.aipoweredqr.workers.dev/"
+  },
+  "members": {
+    "chandan": {
+      "name": "Chandan Kumar",
+      "role": "Founder & CEO, Reunivo",
+      "badge": "Founder",
+      "location": "Mumbai",
+      "tagline": "Every lost thing is tied to someone. I'm building the thread that brings it home.",
+      "photo": "chandan.jpg",
+      "linkedin": "https://www.linkedin.com/in/chandan-manna-6ba3941b2/",
+      "phone": "+91 90046 40774",
+      "whatsapp": "+91 90046 40774",
+      "whatsappMessage": "Hi Chandan, I saw your Reunivo profile and would love to connect.",
+      "email": "chandan@reunivo.app",
+      "qrLink": "itl.ink/cha",
+      "experience": [
+        {
+          "title": "Ecommerce Specialist",
+          "company": "ISKCON Chowpatty",
+          "type": "Full-time",
+          "dates": "Jul 2023 – Jul 2024",
+          "location": "Mumbai",
+          "logo": "",
+          "summary": "Ran day-to-day e-commerce for Gopinath's Giftshop: product listings, photography, descriptions, and order fulfilment through to shipping."
+        }
+      ]
+    },
+    "vineet": {
+      "name": "Vineet Arora",
+      "role": "Co-founder, Reunivo",
+      "badge": "Co-founder",
+      "location": "Mumbai",
+      "tagline": "I build the tech that turns a simple scan into a safe way home.",
+      "photo": "vineet.png",
+      "linkedin": "https://www.linkedin.com/in/vineet-arora-tech",
+      "phone": "+91 83072 29979",
+      "whatsapp": "+91 83072 29979",
+      "whatsappMessage": "Hi Vineet, I saw your Reunivo profile and would love to connect.",
+      "email": "vineet@reunivo.app",
+      "qrLink": "itl.ink/vin",
+      "experience": [
+        {
+          "title": "Software Engineer",
+          "company": "Jio Platforms Limited",
+          "type": "Full-time",
+          "dates": "2023 – Present",
+          "location": "Mumbai",
+          "logo": "",
+          "summary": "Software Engineer @ Jio | ReactJS, Redux, JavaScript | Building Scalable Web Apps Impacting 500M+ Users"
+        }
+      ]
+    },
+    "apurba": {
+      "name": "Apurba Ray",
+      "role": "Co-founder, Reunivo",
+      "badge": "Co-founder",
+      "location": "Mumbai",
+      "tagline": "I build the tech that turns a simple scan into a safe way home.",
+      "photo": "apurba.jpg",
+      "linkedin": "https://www.linkedin.com/in/apurbaray",
+      "phone": "+91 89175 97332",
+      "whatsapp": "+91 89175 97332",
+      "whatsappMessage": "Hi Apurba, I saw your Reunivo profile and would love to connect.",
+      "email": "ray2000apurba@gmail.com",
+      "qrLink": "itl.ink/apu",
+      "experience": [
+        {
+          "title": "Software Engineer",
+          "company": "Fortune4 Technologies",
+          "type": "Full-time",
+          "dates": "2024 – Present",
+          "location": "Mumbai",
+          "logo": "",
+          "summary": "Developed and maintained enterprise-level Java Spring Boot applications, building REST APIs, implementing business logic, integrating external services, and managing database operations to deliver scalable business solutions."
+        }
+      ]
+    }
+  }
+}
