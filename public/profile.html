@@ -26,8 +26,13 @@
       --ink: #1F2547;
       --ink-soft: #565C7E;
       --line: #C9D2E3;
-      --marigold: #F2A007;
-      --leaf: #1E8A5A;
+      /* Reunivo product palette */
+      --coral: #FF6F61;
+      --turquoise: #40C4C4;
+      --lavender: #B8A1D9;
+      --red: #D72638;
+      --marigold: var(--coral); /* legacy name: main accent is now coral */
+      --leaf: var(--turquoise);
       --night: #171C44;
       --hand: 'Kalam', cursive;
       --sans: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -151,15 +156,16 @@
     }
 
     .btn--gold:hover {
-      background: #FFB420;
+      background: #FF867A;
     }
 
     .btn--wa {
-      background: #1E8A5A;
+      background: var(--turquoise);
+      color: var(--ink);
     }
 
     .btn--wa:hover {
-      background: #17744B;
+      background: #35B0B0;
     }
 
     .btn--line {
@@ -245,7 +251,7 @@
       width: 340px;
       height: 340px;
       border-radius: 50%;
-      border: 2px dashed rgba(242, 160, 7, .35);
+      border: 2px dashed rgba(184, 161, 217, .4);
       pointer-events: none;
     }
 
@@ -261,7 +267,7 @@
       border-radius: 26px;
       object-fit: cover;
       object-position: center top;
-      background: linear-gradient(140deg, var(--marigold), #FFC24B);
+      background: linear-gradient(140deg, var(--marigold), #FF9A8F);
       color: var(--night);
       display: grid;
       place-items: center;
@@ -269,7 +275,7 @@
       font-size: 3.6rem;
       letter-spacing: -0.04em;
       font-variation-settings: 'opsz' 96, 'wdth' 80;
-      box-shadow: 0 0 0 6px rgba(255, 255, 255, .08);
+      box-shadow: 0 0 0 6px rgba(184, 161, 217, .28);
     }
 
     .tag-pin {
@@ -289,7 +295,7 @@
 
     .card .role {
       margin-top: 8px;
-      color: #FFC24B;
+      color: #FF9A8F;
       font-weight: 650;
       font-size: 1.1rem;
     }
@@ -674,7 +680,7 @@
       top: 10%;
       border-radius: 3px;
       background: var(--marigold);
-      box-shadow: 0 0 14px 3px rgba(242, 160, 7, .7);
+      box-shadow: 0 0 14px 3px rgba(255, 111, 97, .7);
       animation: scanY 2.6s ease-in-out infinite;
     }
 
@@ -708,7 +714,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(242, 160, 7, .25);
+      background: rgba(255, 111, 97, .25);
       animation: flash .5s ease-out 2;
     }
 
@@ -928,7 +934,7 @@
       border-radius: 14px;
       object-fit: cover;
       background: var(--night);
-      color: #FFC24B;
+      color: #FF9A8F;
       display: grid;
       place-items: center;
       font-weight: 800;
@@ -1088,11 +1094,13 @@
     }
 
     .ic--in {
-      background: #0A66C2;
+      background: var(--lavender);
+      color: var(--ink) !important;
     }
 
     .ic--ig {
-      background: linear-gradient(45deg, #F9A03F, #DD2A7B 50%, #8134AF);
+      background: linear-gradient(45deg, var(--coral), var(--lavender));
+      color: var(--ink) !important;
     }
 
     .ic--ph {
@@ -1100,7 +1108,8 @@
     }
 
     .ic--wa {
-      background: #1E8A5A;
+      background: var(--turquoise);
+      color: var(--ink) !important;
     }
 
     .ic--em {
@@ -1237,7 +1246,7 @@
       top: 25px;
       left: 26px;
       right: 26px;
-      border-top: 2px dashed rgba(242, 160, 7, .55);
+      border-top: 2px dashed rgba(255, 111, 97, .55);
     }
 
     .actions .btn {
@@ -1285,7 +1294,7 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      box-shadow: 0 0 0 0 rgba(242, 160, 7, .85);
+      box-shadow: 0 0 0 0 rgba(255, 111, 97, .85);
       animation: beadPing 5s ease-out infinite;
       pointer-events: none;
     }
@@ -1305,11 +1314,11 @@
     .actions .btn:hover::after,
     .actions .btn:focus-visible::after { color: #fff; }
 
-    .actions #btn-wa { --bead: #1E8A5A; }
+    .actions #btn-wa { --bead: var(--turquoise); color: var(--ink); }
     .actions #btn-ph { --bead: var(--marigold); color: var(--ink); }
-    .actions #btn-in { --bead: #0A66C2; }
-    .actions #btn-ig { --bead: linear-gradient(45deg, #F9A03F, #DD2A7B 55%, #8134AF); }
-    .actions #btn-em { --bead: #E8503E; }
+    .actions #btn-in { --bead: var(--lavender); color: var(--ink); }
+    .actions #btn-ig { --bead: linear-gradient(45deg, var(--coral), var(--lavender)); color: var(--ink); }
+    .actions #btn-em { --bead: var(--red); }
 
     /* the one text button */
     .actions #btn-save {
@@ -1331,14 +1340,14 @@
     .actions #btn-save:hover,
     .actions #btn-save:focus-visible {
       transform: translateY(-2px);
-      background: #FFB420;
+      background: #FF867A;
       box-shadow: 0 10px 20px rgba(0, 0, 0, .3);
     }
 
     @keyframes beadPing {
-      0% { box-shadow: 0 0 0 0 rgba(242, 160, 7, .85); }
-      14% { box-shadow: 0 0 0 14px rgba(242, 160, 7, 0); }
-      100% { box-shadow: 0 0 0 14px rgba(242, 160, 7, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(255, 111, 97, .85); }
+      14% { box-shadow: 0 0 0 14px rgba(255, 111, 97, 0); }
+      100% { box-shadow: 0 0 0 14px rgba(255, 111, 97, 0); }
     }
 
     /* company logos: show the whole logo on white instead of cropping it */
