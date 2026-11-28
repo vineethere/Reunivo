@@ -5,7 +5,7 @@
   },
   "members": {
     "chandan": {
-      "name": "Chandan Kumar",
+      "name": "Chandan Manna",
       "role": "Founder & CEO, Reunivo",
       "badge": "Founder",
       "location": "Mumbai",
@@ -15,7 +15,7 @@
       "phone": "+91 90046 40774",
       "whatsapp": "+91 90046 40774",
       "whatsappMessage": "Hi Chandan, I saw your Reunivo profile and would love to connect.",
-      "email": "chandan@reunivo.app",
+      "email": "chandan.reunivo@gmail.com",
       "qrLink": "itl.ink/cha",
       "experience": [
         {
@@ -24,7 +24,7 @@
           "type": "Full-time",
           "dates": "Jul 2023 – Jul 2024",
           "location": "Mumbai",
-          "logo": "",
+          "logo": "https://imgs.search.brave.com/QYbb59C3MXHhuYT7W_ktfM1diBZi4KW8le-JaFej_V8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/aXNrY29uY29tbXVu/aWNhdGlvbnMub3Jn/L2pvb21sYXRvb2xz/LWZpbGVzL2RvY21h/bi1pbWFnZXMvaXNr/Y29uX2xvZ28uanBn",
           "summary": "Ran day-to-day e-commerce for Gopinath's Giftshop: product listings, photography, descriptions, and order fulfilment through to shipping."
         }
       ]
@@ -40,7 +40,7 @@
       "phone": "+91 83072 29979",
       "whatsapp": "+91 83072 29979",
       "whatsappMessage": "Hi Vineet, I saw your Reunivo profile and would love to connect.",
-      "email": "vineet@reunivo.app",
+      "email": "vineet.reunivo@gmail.com",
       "qrLink": "itl.ink/vin",
       "experience": [
         {
@@ -49,7 +49,7 @@
           "type": "Full-time",
           "dates": "2023 – Present",
           "location": "Mumbai",
-          "logo": "",
+          "logo": "https://imgs.search.brave.com/yv1ktYENTYcWXlQeioptPtGP5_djC0eK8M0gJjMCmHk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9yaWxz/dGF0aWNhc3NldC5h/a2FtYWl6ZWQubmV0/L3NpdGVzL2RlZmF1/bHQvZmlsZXMvMjAy/My0wMi9qaW8uanBn",
           "summary": "Software Engineer @ Jio | ReactJS, Redux, JavaScript | Building Scalable Web Apps Impacting 500M+ Users"
         }
       ]
@@ -65,7 +65,7 @@
       "phone": "+91 89175 97332",
       "whatsapp": "+91 89175 97332",
       "whatsappMessage": "Hi Apurba, I saw your Reunivo profile and would love to connect.",
-      "email": "ray2000apurba@gmail.com",
+      "email": "apurba.reunivo@gmail.com",
       "qrLink": "itl.ink/apu",
       "experience": [
         {
@@ -74,7 +74,7 @@
           "type": "Full-time",
           "dates": "2024 – Present",
           "location": "Mumbai",
-          "logo": "",
+          "logo": "https://imgs.search.brave.com/mWjhZiAqJsWXrw9RIjEkebyf105QoSUR47S_YPZnR-Y/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVpcnN0YWNr/LmNvbS9jb21wYW55/L2xvZ28vZG9tYWlu/L2ZvcnR1bmU0Lmlu/LmpwZWc",
           "summary": "Developed and maintained enterprise-level Java Spring Boot applications, building REST APIs, implementing business logic, integrating external services, and managing database operations to deliver scalable business solutions."
         }
       ]
