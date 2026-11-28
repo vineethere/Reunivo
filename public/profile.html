@@ -1046,6 +1046,10 @@
       background: #0A66C2;
     }
 
+    .ic--ig {
+      background: linear-gradient(45deg, #F9A03F, #DD2A7B 50%, #8134AF);
+    }
+
     .ic--ph {
       background: var(--ink);
     }
@@ -1178,6 +1182,10 @@
       <circle cx="9" cy="16" r="2.4" fill="#E9EEF5" />
       <path d="M15 20.5c0-4 2.4-6 5.5-6h2.3m0 0-2.4-2.4m2.4 2.4-2.4 2.4" stroke="#F2A007" stroke-width="2.4" fill="none"
         stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z" />
     </symbol>
     <symbol id="i-in" viewBox="0 0 24 24">
       <path fill="currentColor"
@@ -1312,6 +1320,9 @@
             <a id="row-in" class="row" target="_blank" rel="noopener"><span class="ic ic--in"><svg aria-hidden="true">
                   <use href="#i-in" />
                 </svg></span><span><small>LinkedIn</small><strong></strong></span></a>
+            <a id="row-ig" class="row" target="_blank" rel="noopener"><span class="ic ic--ig"><svg aria-hidden="true">
+                  <use href="#i-ig" />
+                </svg></span><span><small>Instagram</small><strong></strong></span></a>
             <a id="row-em" class="row"><span class="ic ic--em"><svg aria-hidden="true">
                   <use href="#i-em" />
                 </svg></span><span><small>Email</small><strong></strong></span></a>
@@ -1349,7 +1360,7 @@
       const raw = (team.members || {})[slug];
       if (!raw) return notFound('There\'s no team member at this address.');
       const P = Object.assign({}, team.defaults || {}, Object.fromEntries(Object.entries(raw).filter(([, v]) => v !== '')));
-      for (const k of ['linkedin', 'phone', 'whatsapp', 'email', 'whatsappMessage', 'photo']) if (!P[k]) P[k] = '';
+      for (const k of ['linkedin', 'phone', 'whatsapp', 'email', 'whatsappMessage', 'photo', 'instagram']) if (!P[k]) P[k] = '';
       // Links without a scheme (e.g. "www.linkedin.com/in/x") would be treated as paths on our own site.
       P.linkedin = P.linkedin.trim();
       if (P.linkedin && !/^https?:\/\//i.test(P.linkedin)) P.linkedin = 'https://' + P.linkedin.replace(/^\/+/, '');
@@ -1395,10 +1406,15 @@
       $('btn-ph').href = telHref;
       $('btn-in').href = P.linkedin;
 
+      // Instagram: accept "name", "@name" or a full link
+      const igUser = P.instagram.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[\/?#].*$/, '');
+      const igHref = igUser ? 'https://www.instagram.com/' + igUser + '/' : '';
+
       // Contact rows (hidden if a value is empty)
       setRow('row-wa', P.whatsapp, waHref);
       setRow('row-ph', P.phone, telHref);
       setRow('row-in', P.linkedin && P.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), P.linkedin);
+      setRow('row-ig', igUser && '@' + igUser, igHref);
       setRow('row-em', P.email, 'mailto:' + P.email);
       function setRow(id, text, href) {
         const el = $(id);
@@ -1493,6 +1509,7 @@
           P.phone ? 'TEL;TYPE=CELL:' + digits(P.phone) : '',
           P.email ? 'EMAIL:' + P.email : '',
           P.linkedin ? 'URL:' + P.linkedin : '',
+          igHref ? 'URL:' + igHref : '',
           'NOTE:' + esc(P.tagline),
           'END:VCARD',
         ].filter(Boolean).join('\r\n');
