@@ -329,6 +329,51 @@
       box-shadow: inset 0 0 0 1.5px #fff;
     }
 
+    /* Brand-coloured action buttons */
+    .actions .btn--in {
+      background: #0A66C2;
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .actions .btn--in:hover {
+      background: #0B5AAA;
+      box-shadow: none;
+    }
+
+    .actions .btn--ig {
+      background: linear-gradient(45deg, #F9A03F 0%, #DD2A7B 50%, #8134AF 100%);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .actions .btn--ig:hover {
+      background: linear-gradient(45deg, #FBAE5A 0%, #E8458F 50%, #9249C2 100%);
+      box-shadow: none;
+    }
+
+    .actions .btn--em {
+      background: #E8503E;
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .actions .btn--em:hover {
+      background: #D4402F;
+      box-shadow: none;
+    }
+
+    .actions .btn--save {
+      background: #fff;
+      color: var(--night);
+      box-shadow: none;
+    }
+
+    .actions .btn--save:hover {
+      background: #E9ECF8;
+      box-shadow: none;
+    }
+
     @media (min-width: 820px) {
       .hero {
         padding: 64px 0 36px;
@@ -1173,16 +1218,17 @@
       }
     }
   </style>
+  <script>
+    // Always open at the top on refresh (content loads async, so the browser's saved position lands mid-page).
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) addEventListener('pageshow', () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="mark" viewBox="0 0 32 32">
-      <rect x="2" y="6" width="28" height="20" rx="5" fill="#1F2547" />
-      <circle cx="9" cy="16" r="2.4" fill="#E9EEF5" />
-      <path d="M15 20.5c0-4 2.4-6 5.5-6h2.3m0 0-2.4-2.4m2.4 2.4-2.4 2.4" stroke="#F2A007" stroke-width="2.4" fill="none"
-        stroke-linecap="round" stroke-linejoin="round" />
-    </symbol>
+    <symbol id="mark" viewBox="52 112 420 495"><path fill="#FF6F61" d="M62 194A72.5 72.5 0 0 1 207 194V378C150 395 90 420 62 452Z"/><path fill="#40C4C4" d="M207 378V525A70.5 70.5 0 0 1 66 525V490C66 440 130 395 207 378Z"/><path fill="#B8A1D9" d="M207 190C235 140 285 121 335 121C405 121 462 178 462 250C462 325 410 382 340 382C322 382 312 360 318 342C322 330 342 322 342 290C342 250 310 222 272 222C240 222 220 240 207 262Z"/><circle cx="304" cy="495" r="45" fill="#D72638"/></symbol>
     <symbol id="i-ig" viewBox="0 0 24 24">
       <path fill="currentColor"
         d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z" />
@@ -1222,7 +1268,6 @@
       <a class="mark" href="/"><svg aria-hidden="true">
           <use href="#mark" />
         </svg>reunivo</a>
-      <a class="back" href="/">← <span>Back to </span>Reunivo</a>
     </div>
   </header>
 
@@ -1249,10 +1294,16 @@
               <a id="btn-ph" class="btn btn--gold"><svg aria-hidden="true">
                   <use href="#i-ph" />
                 </svg>Call</a>
-              <a id="btn-in" class="btn btn--line" target="_blank" rel="noopener"><svg aria-hidden="true">
+              <a id="btn-in" class="btn btn--line btn--in" target="_blank" rel="noopener"><svg aria-hidden="true">
                   <use href="#i-in" />
                 </svg>LinkedIn</a>
-              <button id="btn-save" class="btn btn--line" type="button"><svg aria-hidden="true">
+              <a id="btn-ig" class="btn btn--line btn--ig" target="_blank" rel="noopener"><svg aria-hidden="true">
+                  <use href="#i-ig" />
+                </svg>Instagram</a>
+              <a id="btn-em" class="btn btn--line btn--em"><svg aria-hidden="true">
+                  <use href="#i-em" />
+                </svg>Email</a>
+              <button id="btn-save" class="btn btn--line btn--save" type="button"><svg aria-hidden="true">
                   <use href="#i-card" />
                 </svg>Save contact</button>
             </div>
@@ -1405,10 +1456,12 @@
       $('btn-wa').href = waHref;
       $('btn-ph').href = telHref;
       $('btn-in').href = P.linkedin;
+      $('btn-em').href = 'mailto:' + P.email;
 
       // Instagram: accept "name", "@name" or a full link
       const igUser = P.instagram.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[\/?#].*$/, '');
       const igHref = igUser ? 'https://www.instagram.com/' + igUser + '/' : '';
+      $('btn-ig').href = igHref;
 
       // Contact rows (hidden if a value is empty)
       setRow('row-wa', P.whatsapp, waHref);
@@ -1424,6 +1477,8 @@
       if (!P.whatsapp) $('btn-wa').remove();
       if (!P.phone) $('btn-ph').remove();
       if (!P.linkedin) $('btn-in').remove();
+      if (!igUser) $('btn-ig').remove();
+      if (!P.email) $('btn-em').remove();
 
       // Experience
       const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
